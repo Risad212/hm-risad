@@ -1,23 +1,599 @@
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import {
+  ArrowDownRight,
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Code2,
+  GitBranch,
+  Layers3,
+  Menu,
+  ShieldCheck,
+  X,
+} from "lucide-react";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { Button } from "@/components/ui/button";
+import applypointSite from "@/assets/applypoint-site.png.asset.json";
+import devonJonesSite from "@/assets/devon-jones-case.png.asset.json";
+import redMermaidSite from "@/assets/red-mermaid-site.png.asset.json";
+import sonaliBazarSite from "@/assets/sonali-bazar-case.png.asset.json";
+
+const navigation = [
+  { label: "About", href: "#about" },
+  { label: "Case studies", href: "#case-studies" },
+  { label: "Agency partner", href: "#agency-partner" },
+  { label: "Testimonials", href: "#testimonials" },
+  { label: "Contact", href: "#contact" },
+];
+
+const projects = [
+  {
+    number: "01",
+    name: "Devon Jones",
+    domain: "devonjones.ca",
+    url: "https://devonjones.ca",
+    sector: "Mortgage & finance",
+    image: devonJonesSite.url,
+    alt: "Devon Jones mortgage advisory homepage, with lead-focused calls to action",
+    challenge:
+      "Mortgage advice can feel complex. The site needed to make services easy to understand and turn high-intent visits into enquiries.",
+    solution:
+      "A tailored WordPress experience with a clear lead path, focused service content and lightweight custom front-end work.",
+    specs: ["Custom WordPress", "Lead-focused architecture", "Sub-second load times", "Core Web Vitals"],
+    impact:
+      "A polished, client-ready experience delivered discreetly, with the agency in control of the relationship and sign-off.",
+  },
+  {
+    number: "02",
+    name: "Sonali Bazar",
+    domain: "sonalibazar.com",
+    url: "https://sonalibazar.com",
+    sector: "WooCommerce retail",
+    image: sonaliBazarSite.url,
+    alt: "Sonali Bazar online store homepage and product catalogue",
+    challenge:
+      "A high-volume product range needed to feel easy to browse, with less friction between finding an item and completing checkout.",
+    solution:
+      "A WooCommerce storefront built around catalogue structure, dynamic product discovery and a streamlined path to purchase.",
+    specs: ["WooCommerce", "Complex product catalogues", "Dynamic filtering", "Fast checkout"],
+    impact:
+      "The agency gains a capable commerce build partner while keeping its focus on the client, the brief and the wider campaign.",
+  },
+  {
+    number: "03",
+    name: "Red Mermaid",
+    domain: "redmermaid.com.au",
+    url: "https://redmermaid.com.au",
+    sector: "International wholesale",
+    image: redMermaidSite.url,
+    alt: "Red Mermaid seafood wholesale homepage with its product range and navigation",
+    challenge:
+      "An international B2B brand needed to present its product range clearly and support future content and search growth.",
+    solution:
+      "A structured WordPress platform with custom content groupings, clear product navigation and semantic page markup.",
+    specs: ["Custom post structures", "Semantic HTML", "SEO-ready markup", "Responsive WordPress"],
+    impact:
+      "A cohesive wholesale presence the agency can confidently present under its own brand, without adding internal build pressure.",
+  },
+  {
+    number: "04",
+    name: "ApplyPoint",
+    domain: "applypoint.org",
+    url: "https://applypoint.org",
+    sector: "Education & consultancy",
+    image: applypointSite.url,
+    alt: "ApplyPoint education consultancy homepage and study application messaging",
+    challenge:
+      "Prospective students needed a more direct route from exploring study options to starting an application conversation.",
+    solution:
+      "A focused WordPress journey with multi-step application enquiries, service-led page structure and performance-minded delivery.",
+    specs: ["Multi-step inquiry funnel", "Custom WordPress", "Mobile-first journeys", "Performance-minded build"],
+    impact:
+      "A reliable production partner helps the agency move from approved direction to a finished client experience with less handoff friction.",
+  },
+];
+
+const standards = [
+  { number: "01", title: "Clean custom code", text: "Purpose-built themes, blocks and PHP." },
+  { number: "02", title: "RFP-ready standards", text: "Accessibility, security and speed in the build." },
+  { number: "03", title: "Quietly white-label", text: "A dependable extension of your delivery team." },
+];
+
+const testimonials = [
+  {
+    quote:
+      "Mohammad Risad has been a huge help in growing our web agency. His ability to take on projects independently, deliver high-quality work, and meet tight deadlines has freed up our team to focus on strategy and scaling. He’s reliable, efficient, and easy to work with — exactly what every agency needs.",
+    name: "Abdul Baten",
+    role: "CEO at Bongosoft",
+  },
+  {
+    quote:
+      "Working with Mohammad Risad has been a game-changer for our marketing agency. His ability to build and manage high-quality websites quickly and efficiently helped us take on more clients and scale without added stress. He’s reliable, detail-oriented, and a valuable extension of our team.",
+    name: "Jakaria",
+    role: "CEO at Dmarketing24",
+  },
+];
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "H M Risad — White-label WordPress development" },
+      {
+        name: "description",
+        content:
+          "Independent white-label WordPress development for agencies and prime contractors. Custom builds, RFP-ready standards and dependable delivery.",
+      },
+      { property: "og:title", content: "H M Risad — White-label WordPress development" },
+      {
+        property: "og:description",
+        content:
+          "An independent WordPress development partner for agencies and prime contractors competing for demanding RFPs.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div id="top" className="min-h-screen bg-background text-foreground">
+      <header className="sticky top-0 z-50 border-b border-border/80 bg-background/95 backdrop-blur">
+        <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-5 px-5 sm:px-8 lg:px-10">
+          <a href="#top" className="flex shrink-0 items-center gap-3" aria-label="H M Risad, home">
+            <span className="grid size-9 place-items-center rounded-sm bg-primary font-mono text-xs font-medium text-primary-foreground">
+              HM
+            </span>
+            <span className="leading-tight">
+              <span className="block text-sm font-semibold">H M Risad</span>
+              <span className="mt-0.5 block font-mono text-[0.625rem] text-muted-foreground">
+                WORDPRESS PARTNER
+              </span>
+            </span>
+          </a>
+
+          <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex xl:gap-8">
+            {navigation.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <Button asChild className="hidden h-10 px-4 text-sm sm:inline-flex">
+            <a href="#contact">
+              Work with me <ArrowUpRight aria-hidden="true" />
+            </a>
+          </Button>
+
+          <Button
+            variant="outline"
+            size="icon"
+            className="lg:hidden"
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </Button>
+        </div>
+
+        {menuOpen && (
+          <nav
+            id="mobile-navigation"
+            aria-label="Mobile navigation"
+            className="border-t border-border bg-background px-5 py-3 sm:px-8 lg:hidden"
+          >
+            <div className="mx-auto flex max-w-7xl flex-col">
+              {navigation.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="border-b border-border/70 py-3 text-sm text-foreground last:border-0"
+                >
+                  {item.label}
+                </a>
+              ))}
+              <a
+                href="#contact"
+                onClick={() => setMenuOpen(false)}
+                className="mt-3 inline-flex items-center gap-2 py-2 text-sm font-semibold"
+              >
+                Work with me <ArrowUpRight aria-hidden="true" className="size-4" />
+              </a>
+            </div>
+          </nav>
+        )}
+      </header>
+
+      <main>
+        <section aria-labelledby="intro-title" className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="grid gap-10 border-b border-border pt-12 pb-8 sm:gap-12 sm:py-24 lg:grid-cols-[minmax(0,1.45fr)_minmax(16rem,0.55fr)] lg:items-end lg:gap-16 lg:py-32">
+            <div>
+              <p className="flex items-center gap-3 font-mono text-xs text-muted-foreground sm:text-sm">
+                <span className="size-2 rounded-full bg-accent" aria-hidden="true" />
+                INDEPENDENT WORDPRESS DEVELOPMENT · WHITE-LABEL PARTNER
+              </p>
+              <h1
+                id="intro-title"
+                className="mt-6 max-w-4xl text-4xl font-semibold leading-[1.04] sm:mt-8 sm:text-6xl lg:text-7xl"
+              >
+                Built for the bid. Delivered without the bottleneck.
+              </h1>
+              <p className="mt-7 max-w-2xl text-lg leading-8 text-muted-foreground sm:text-xl">
+                White-label WordPress development for agencies and prime contractors competing for
+                demanding RFPs. Clean custom code, careful standards and calm delivery—under your
+                brand.
+              </p>
+              <div className="mt-9 flex flex-wrap items-center gap-5">
+                <Button asChild className="h-12 px-5">
+                  <a href="#contact">
+                    Work with me <ArrowUpRight aria-hidden="true" />
+                  </a>
+                </Button>
+                <a
+                  href="#case-studies"
+                  className="inline-flex items-center gap-2 text-sm font-semibold hover:text-muted-foreground"
+                >
+                  Explore case studies <ArrowDownRight aria-hidden="true" className="size-4" />
+                </a>
+              </div>
+            </div>
+
+            <aside aria-label="Delivery standards" className="hidden lg:block lg:pb-2">
+              <p className="mb-4 font-mono text-xs text-muted-foreground">A BUILD PARTNER, NOT A BOTTLENECK</p>
+              <ol className="grid grid-cols-3 divide-x divide-border border-y border-border sm:block sm:divide-x-0 sm:divide-y">
+                {standards.map((standard) => (
+                  <li key={standard.number} className="grid grid-cols-1 content-start gap-1 py-3 pr-2 sm:grid-cols-[2.5rem_1fr] sm:gap-3 sm:py-4">
+                    <span className="hidden pt-0.5 font-mono text-xs text-muted-foreground sm:block">
+                      {standard.number}
+                    </span>
+                    <span>
+                      <span className="block text-xs font-semibold leading-5 sm:text-sm">{standard.title}</span>
+                      <span className="mt-1 hidden text-sm leading-6 text-muted-foreground sm:block">
+                        {standard.text}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </aside>
+          </div>
+
+          <div className="flex flex-wrap gap-x-8 gap-y-3 border-b border-border py-5 font-mono text-[0.6875rem] text-muted-foreground sm:text-xs">
+            <span>WORDPRESS & WOOCOMMERCE</span>
+            <span>ACCESSIBILITY-FIRST</span>
+            <span>PERFORMANCE-MINDED</span>
+            <span>WHITE-LABEL BY DEFAULT</span>
+          </div>
+        </section>
+
+        <section id="about" aria-labelledby="about-title" className="scroll-mt-24">
+          <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 sm:py-28 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24 lg:px-10 lg:py-32">
+            <div>
+              <p className="font-mono text-xs text-muted-foreground">01 / ABOUT</p>
+              <h2 id="about-title" className="mt-5 max-w-md text-4xl font-semibold leading-tight sm:text-5xl">
+                Engineering that holds up after the pitch.
+              </h2>
+              <div className="mt-10 flex items-end gap-4 border-t border-border pt-6">
+                <span className="font-display text-7xl leading-none">4+</span>
+                <span className="max-w-36 pb-1 text-sm leading-5 text-muted-foreground">
+                  years building and shipping WordPress projects
+                </span>
+              </div>
+            </div>
+
+            <div>
+              <p className="max-w-2xl text-lg leading-8 text-muted-foreground">
+                I’m Mohammad Risad, an independent developer who works behind the scenes with
+                agencies and prime contractors. I turn approved direction into custom WordPress
+                builds your team can confidently review, sign off and hand over.
+              </p>
+              <p className="mt-5 max-w-2xl leading-7 text-muted-foreground">
+                My work spans custom themes and Gutenberg blocks, ACF Pro, clean PHP and Tailwind.
+                Laravel and deeper PHP backend work bring full-stack engineering discipline when a
+                project needs more than the front end.
+              </p>
+
+              <div className="mt-9 grid gap-0 border-y border-border sm:grid-cols-2">
+                <div className="border-b border-border py-5 sm:border-r sm:pr-6">
+                  <div className="flex items-center gap-2 text-sm font-semibold">
+                    <ShieldCheck aria-hidden="true" className="size-4 text-primary" />
+                    Standards, not shortcuts
+                  </div>
+                  <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                    WCAG 2.1 AA accessibility, OWASP security practices, semantic markup and
+                    Core Web Vitals built into the work.
+                  </p>
+                </div>
+                <div className="py-5 sm:pl-6">
+                  <div className="flex items-center gap-2 text-sm font-semibold">
+                    <GitBranch aria-hidden="true" className="size-4 text-primary" />
+                    Review-ready workflow
+                  </div>
+                  <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                    Clear Git history, considered pull requests and staging-to-production handoffs
+                    that fit your existing process.
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-6 flex flex-wrap gap-2" aria-label="Technical specialties">
+                {["Custom themes", "Gutenberg", "ACF Pro", "PHP", "Tailwind", "Laravel"].map(
+                  (skill) => (
+                    <span
+                      key={skill}
+                      className="border border-border px-3 py-1.5 font-mono text-[0.6875rem] text-muted-foreground"
+                    >
+                      {skill}
+                    </span>
+                  ),
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="case-studies" aria-labelledby="case-studies-title" className="scroll-mt-24 bg-muted/50">
+          <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-28 lg:px-10 lg:py-32">
+            <div className="mb-14 grid gap-6 sm:grid-cols-[0.8fr_1.2fr] sm:items-end">
+              <div>
+                <p className="font-mono text-xs text-muted-foreground">02 / SELECTED WORK</p>
+                <h2 id="case-studies-title" className="mt-5 text-4xl font-semibold sm:text-5xl">
+                  Built to do the job.
+                </h2>
+              </div>
+              <p className="max-w-xl text-base leading-7 text-muted-foreground sm:justify-self-end">
+                Four different briefs, one consistent approach: thoughtful WordPress engineering,
+                clear content structure and a dependable handoff.
+              </p>
+            </div>
+
+            <div>
+              {projects.map((project, index) => (
+                <article
+                  key={project.domain}
+                  className="grid gap-8 border-t border-border py-10 lg:grid-cols-2 lg:gap-12 lg:py-12"
+                >
+                  <div className={index % 2 === 1 ? "lg:order-2" : undefined}>
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Visit ${project.name} website`}
+                      className="group block overflow-hidden border border-border bg-background"
+                    >
+                      <img
+                        src={project.image}
+                        alt={project.alt}
+                        width="1440"
+                        height="960"
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-[3/2] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                      />
+                    </a>
+                    <div className="mt-3 flex items-center justify-between gap-4 font-mono text-[0.6875rem] text-muted-foreground">
+                      <span>{project.sector}</span>
+                      <span>WORDPRESS / {project.number}</span>
+                    </div>
+                  </div>
+
+                  <div className={index % 2 === 1 ? "lg:order-1" : undefined}>
+                    <div className="flex flex-wrap items-start justify-between gap-4">
+                      <div>
+                        <p className="font-mono text-xs text-muted-foreground">PROJECT {project.number}</p>
+                        <h3 className="mt-2 text-3xl font-semibold">{project.name}</h3>
+                      </div>
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 py-1 text-sm text-muted-foreground hover:text-foreground"
+                      >
+                        {project.domain} <ArrowUpRight aria-hidden="true" className="size-4" />
+                      </a>
+                    </div>
+
+                    <div className="mt-7 grid gap-6 sm:grid-cols-2">
+                      <div>
+                        <h4 className="font-mono text-[0.6875rem] text-muted-foreground">THE BRIEF</h4>
+                        <p className="mt-2 text-sm leading-6">{project.challenge}</p>
+                      </div>
+                      <div>
+                        <h4 className="font-mono text-[0.6875rem] text-muted-foreground">THE BUILD</h4>
+                        <p className="mt-2 text-sm leading-6">{project.solution}</p>
+                      </div>
+                    </div>
+
+                    <div className="mt-6 border-t border-border pt-5">
+                      <h4 className="font-mono text-[0.6875rem] text-muted-foreground">TECHNICAL NOTES</h4>
+                      <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+                        {project.specs.map((spec) => (
+                          <li key={spec} className="flex items-center gap-2 text-xs text-muted-foreground">
+                            <Check aria-hidden="true" className="size-3.5 text-primary" />
+                            {spec}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="mt-6 border-l-2 border-accent pl-4">
+                      <h4 className="font-mono text-[0.6875rem] text-muted-foreground">WHITE-LABEL IMPACT</h4>
+                      <p className="mt-2 text-sm leading-6 text-muted-foreground">{project.impact}</p>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="agency-partner" aria-labelledby="partner-title" className="scroll-mt-24">
+          <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-28 lg:px-10 lg:py-32">
+            <div className="grid gap-8 border-b border-border pb-10 sm:grid-cols-[0.85fr_1.15fr] sm:items-end">
+              <div>
+                <p className="font-mono text-xs text-muted-foreground">03 / AGENCY PARTNER</p>
+                <h2 id="partner-title" className="mt-5 max-w-xl text-4xl font-semibold leading-tight sm:text-5xl">
+                  Extra delivery capacity. No extra noise.
+                </h2>
+              </div>
+              <p className="max-w-xl text-base leading-7 text-muted-foreground sm:justify-self-end">
+                Plug in for the work you have now, or keep a trusted developer close for the work
+                coming next. Your client relationship stays yours.
+              </p>
+            </div>
+
+            <div className="grid gap-0 md:grid-cols-3">
+              {[
+                {
+                  icon: Layers3,
+                  title: "Flexible capacity",
+                  text: "Project-based overflow when a deadline is tight, or dedicated monthly retainer support when the pipeline is steady.",
+                  note: "PROJECT OR RETAINER",
+                },
+                {
+                  icon: ShieldCheck,
+                  title: "Fully white-label",
+                  text: "100% NDA confidentiality. I work under your name, follow your review process and keep delivery inside your workflow.",
+                  note: "NDA · GIT · PR REVIEWS",
+                },
+                {
+                  icon: Code2,
+                  title: "Easy handoffs",
+                  text: "Async updates, clean staging-to-production delivery and familiar tools that slot into how your team already works.",
+                  note: "SLACK · CLICKUP · JIRA · LOOM",
+                },
+              ].map((benefit, index) => {
+                const Icon = benefit.icon;
+                return (
+                  <article
+                    key={benefit.title}
+                    className={`border-b border-border py-7 md:border-b-0 md:py-9 ${
+                      index > 0 ? "md:border-l md:pl-7 md:ml-7" : "md:pr-7"
+                    }`}
+                  >
+                    <Icon aria-hidden="true" className="size-5 text-primary" />
+                    <h3 className="mt-5 text-xl font-semibold">{benefit.title}</h3>
+                    <p className="mt-3 min-h-20 text-sm leading-6 text-muted-foreground">
+                      {benefit.text}
+                    </p>
+                    <p className="mt-5 font-mono text-[0.625rem] text-muted-foreground">{benefit.note}</p>
+                  </article>
+                );
+              })}
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border pt-6 text-sm text-muted-foreground">
+              <span className="font-semibold text-foreground">A seamless extension of your team.</span>
+              <span className="inline-flex items-center gap-2">
+                <Check aria-hidden="true" className="size-4 text-primary" /> Staging to production
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <Check aria-hidden="true" className="size-4 text-primary" /> Clear progress updates
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <Check aria-hidden="true" className="size-4 text-primary" /> You own the client relationship
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <section id="testimonials" aria-labelledby="testimonials-title" className="scroll-mt-24 bg-muted/50">
+          <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-28 lg:px-10 lg:py-32">
+            <div className="mb-12 flex flex-wrap items-end justify-between gap-5">
+              <div>
+                <p className="font-mono text-xs text-muted-foreground">04 / KIND WORDS</p>
+                <h2 id="testimonials-title" className="mt-5 text-4xl font-semibold sm:text-5xl">
+                  A partner teams trust.
+                </h2>
+              </div>
+              <span className="font-mono text-xs text-muted-foreground">FROM AGENCY LEADERS</span>
+            </div>
+
+            <div className="grid gap-x-12 gap-y-8 md:grid-cols-2">
+              {testimonials.map((testimonial) => (
+                <figure key={testimonial.name} className="border-t border-border pt-6">
+                  <blockquote className="text-lg leading-8 sm:text-xl">
+                    “{testimonial.quote}”
+                  </blockquote>
+                  <figcaption className="mt-7 flex items-center justify-between gap-4 border-t border-border pt-4">
+                    <span className="text-sm font-semibold">{testimonial.name}</span>
+                    <span className="text-sm text-muted-foreground">{testimonial.role}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" aria-labelledby="contact-title" className="scroll-mt-24 bg-primary text-primary-foreground">
+          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28">
+            <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+              <div>
+                <p className="font-mono text-xs text-primary-foreground/65">05 / DIRECT CONNECT</p>
+                <h2 id="contact-title" className="mt-5 max-w-3xl text-4xl font-semibold leading-tight sm:text-6xl">
+                  Have a bid to build?
+                </h2>
+                <p className="mt-5 max-w-xl text-base leading-7 text-primary-foreground/75">
+                  Tell me what you’re working on. We can talk through the brief, the timeline and
+                  where an extra pair of hands would help.
+                </p>
+              </div>
+              <div className="flex flex-col items-start gap-4 lg:pb-1">
+                <span className="mb-5 inline-flex items-center gap-2 border border-primary-foreground/20 px-3 py-2 text-xs text-primary-foreground/85">
+                  <span className="size-2 rounded-full bg-accent" aria-hidden="true" />
+                  Available for agency overflow &amp; RFP projects
+                </span>
+                <Button asChild className="h-12 bg-accent px-5 text-accent-foreground hover:bg-accent/90">
+                  <a href="mailto:hafez.risad@gmail.com">
+                    hafez.risad@gmail.com <ArrowRight aria-hidden="true" />
+                  </a>
+                </Button>
+              </div>
+            </div>
+
+            <div className="mt-16 flex flex-col gap-5 border-t border-primary-foreground/20 pt-6 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-sm text-primary-foreground/65">
+                White-label work. Clear communication. Clean handoffs.
+              </p>
+              <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm">
+                <a
+                  href="https://hm-risad.webflow.io"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 text-primary-foreground/75 hover:text-primary-foreground"
+                >
+                  Existing portfolio <ArrowUpRight aria-hidden="true" className="size-4" />
+                </a>
+                <a
+                  href="mailto:hafez.risad@gmail.com"
+                  className="text-primary-foreground/75 hover:text-primary-foreground"
+                >
+                  Email directly
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="bg-primary px-5 pb-7 text-primary-foreground sm:px-8 lg:px-10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 border-t border-primary-foreground/20 pt-5 text-xs text-primary-foreground/55 sm:flex-row sm:items-center sm:justify-between">
+          <span>© {new Date().getFullYear()} H M Risad</span>
+          <span>Independent WordPress development · Working worldwide</span>
+        </div>
+      </footer>
     </div>
   );
 }

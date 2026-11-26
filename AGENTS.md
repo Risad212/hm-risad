@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+Keep the portfolio as one anchored page at `/`, with page-specific metadata on its leaf route, because its requested navigation and content are single-page.
