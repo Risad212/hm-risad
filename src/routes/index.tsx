@@ -15,8 +15,9 @@ import {
 
 import { Button } from "@/components/ui/button";
 import applypointSite from "@/assets/applypoint-site.png.asset.json";
-import devonJonesSite from "@/assets/devon-jones-case.png.asset.json";
+import bidesheJaboSite from "@/assets/bideshe-jabo.png.asset.json";
 import redMermaidSite from "@/assets/red-mermaid-site.png.asset.json";
+import rplApartmentsSite from "@/assets/rpl-apartments.webp.asset.json";
 import sonaliBazarSite from "@/assets/sonali-bazar-case.png.asset.json";
 
 const navigation = [
@@ -30,22 +31,6 @@ const navigation = [
 const projects = [
   {
     number: "01",
-    name: "Devon Jones",
-    domain: "devonjones.ca",
-    url: "https://devonjones.ca",
-    sector: "Mortgage & finance",
-    image: devonJonesSite.url,
-    alt: "Devon Jones mortgage advisory homepage, with lead-focused calls to action",
-    challenge:
-      "Mortgage advice can feel complex. The site needed to make services easy to understand and turn high-intent visits into enquiries.",
-    solution:
-      "A tailored WordPress experience with a clear lead path, focused service content and lightweight custom front-end work.",
-    specs: ["Custom WordPress", "Lead-focused architecture", "Sub-second load times", "Core Web Vitals"],
-    impact:
-      "A polished, client-ready experience delivered discreetly, with the agency in control of the relationship and sign-off.",
-  },
-  {
-    number: "02",
     name: "Sonali Bazar",
     domain: "sonalibazar.com",
     url: "https://sonalibazar.com",
@@ -61,7 +46,7 @@ const projects = [
       "The agency gains a capable commerce build partner while keeping its focus on the client, the brief and the wider campaign.",
   },
   {
-    number: "03",
+    number: "02",
     name: "Red Mermaid",
     domain: "redmermaid.com.au",
     url: "https://redmermaid.com.au",
@@ -77,7 +62,7 @@ const projects = [
       "A cohesive wholesale presence the agency can confidently present under its own brand, without adding internal build pressure.",
   },
   {
-    number: "04",
+    number: "03",
     name: "ApplyPoint",
     domain: "applypoint.org",
     url: "https://applypoint.org",
@@ -92,12 +77,96 @@ const projects = [
     impact:
       "A reliable production partner helps the agency move from approved direction to a finished client experience with less handoff friction.",
   },
+  {
+    number: "04",
+    name: "Perfume Chemical",
+    sector: "B2B chemical & perfume supply",
+    coverLabel: "B2B CHEMICAL & PERFUME SUPPLY",
+    challenge:
+      "Trade buyers need a clear way to understand a specialist chemical and fragrance supply business.",
+    solution:
+      "A product-focused WordPress presentation that keeps the business offering and key information easy to scan.",
+    specs: ["Custom WordPress", "B2B content structure", "Product-focused navigation", "Accessible markup"],
+    impact:
+      "A considered supplier website gives the agency a clear, reviewable handoff for a specialist business.",
+  },
+  {
+    number: "05",
+    name: "RPL Apartments",
+    domain: "rpl-apartments.com",
+    url: "https://www.rpl-apartments.com",
+    sector: "Real estate & property",
+    image: rplApartmentsSite.url,
+    alt: "RPL Apartments real estate and residential property website",
+    challenge:
+      "Property information should be easy to navigate for people comparing apartments and locations.",
+    solution:
+      "A property-led WordPress site with clear page hierarchy and a straightforward route through the offering.",
+    specs: ["Custom WordPress", "Property content structure", "Clear page hierarchy", "Responsive delivery"],
+    impact:
+      "The finished site presents property information in a clear format that is straightforward for the agency to hand over.",
+  },
+  {
+    number: "06",
+    name: "Glocal",
+    sector: "Logistics & supply chain",
+    coverLabel: "LOGISTICS · SUPPLY CHAIN",
+    challenge:
+      "A logistics and supply chain business needs its services and operating focus to read clearly to business clients.",
+    solution:
+      "A service-led WordPress presentation that gives the business information a clear, consistent structure.",
+    specs: ["Custom WordPress", "Service-led structure", "Semantic content hierarchy", "Accessibility-minded delivery"],
+    impact:
+      "A structured web presence helps agency teams deliver a focused business site without unnecessary complexity.",
+  },
+  {
+    number: "07",
+    name: "Bideshe Jabo",
+    domain: "bideshejabo.com",
+    url: "https://www.bideshejabo.com",
+    sector: "Consultancy",
+    image: bidesheJaboSite.url,
+    alt: "Bideshe Jabo consultancy website",
+    challenge:
+      "Consultancy services need to be presented in a way that helps prospective clients find the information they need.",
+    solution:
+      "A focused WordPress build with a service-first content structure and a clear path through the site.",
+    specs: ["Custom WordPress", "Consultancy content structure", "Clear navigation", "Responsive delivery"],
+    impact:
+      "The agency receives a clear, maintainable site that is ready for review and handover.",
+  },
+  {
+    number: "08",
+    name: "Zello (XELO)",
+    sector: "Multi-currency & multi-network",
+    coverLabel: "MULTI-CURRENCY · MULTI-NETWORK",
+    challenge:
+      "Multiple agency teams needed a consistent WordPress foundation that could support different currencies and networks across 25+ sites.",
+    solution:
+      "A ThemeForest-based WordPress project configured for multi-currency, multi-network use and managed across 25+ Elementor sites.",
+    specs: ["WordPress", "ThemeForest-based", "Multi-currency", "Multi-network · 25+ Elementor sites"],
+    impact:
+      "A shared build approach supported delivery across multiple agency partners and a large Elementor-managed site group.",
+  },
+  {
+    number: "09",
+    name: "DocAid",
+    sector: "Healthcare & clinic",
+    coverLabel: "HEALTHCARE · CLINIC",
+    challenge:
+      "Healthcare and clinic information needs to feel clear, trustworthy, and easy for visitors to navigate.",
+    solution:
+      "A WordPress project focused on presenting clinic information with a straightforward, accessible content structure.",
+    specs: ["WordPress", "Healthcare / clinic", "Service-led structure", "Accessibility-minded content"],
+    impact:
+      "A calm, organized presentation gives agency teams a clear foundation to review and hand over.",
+  },
 ];
 
 const standards = [
-  { number: "01", title: "Clean custom code", text: "Purpose-built themes, blocks and PHP." },
-  { number: "02", title: "RFP-ready standards", text: "Accessibility, security and speed in the build." },
-  { number: "03", title: "Quietly white-label", text: "A dependable extension of your delivery team." },
+  { number: "01", title: "Clean custom code", text: "Purpose-built WordPress themes and maintainable PHP." },
+  { number: "02", title: "Accessibility standards", text: "Semantic markup and accessibility considered throughout." },
+  { number: "03", title: "OWASP security practices", text: "Security-minded implementation from the start." },
 ];
 
 const testimonials = [
@@ -122,13 +191,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Independent white-label WordPress development for agencies and prime contractors. Custom builds, RFP-ready standards and dependable delivery.",
+          "Independent white-label custom WordPress development for agencies and prime contractors. 3+ years of experience building thoughtful, review-ready websites.",
       },
-      { property: "og:title", content: "H M Risad — White-label WordPress development" },
+      { property: "og:title", content: "H M Risad — Custom WordPress development partner" },
       {
         property: "og:description",
         content:
-          "An independent WordPress development partner for agencies and prime contractors competing for demanding RFPs.",
+          "An independent WordPress developer working behind the scenes with agencies and prime contractors, delivering custom builds teams can confidently review and hand over.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -218,7 +287,7 @@ function Index() {
 
       <main>
         <section aria-labelledby="intro-title" className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="grid gap-10 border-b border-border pt-12 pb-8 sm:gap-12 sm:py-24 lg:grid-cols-[minmax(0,1.45fr)_minmax(16rem,0.55fr)] lg:items-end lg:gap-16 lg:py-32">
+            <div className="grid gap-10 border-b border-border pt-12 pb-8 sm:gap-12 sm:pt-20 sm:pb-16 lg:grid-cols-[minmax(0,1.45fr)_minmax(16rem,0.55fr)] lg:items-end lg:gap-16 lg:pt-24 lg:pb-20">
             <div>
               <p className="flex items-center gap-3 font-mono text-xs text-muted-foreground sm:text-sm">
                 <span className="size-2 rounded-full bg-accent" aria-hidden="true" />
@@ -228,12 +297,11 @@ function Index() {
                 id="intro-title"
                 className="mt-6 max-w-4xl text-4xl font-semibold leading-[1.04] sm:mt-8 sm:text-6xl lg:text-7xl"
               >
-                Built for the bid. Delivered without the bottleneck.
+                Custom WordPress builds. Quietly delivered.
               </h1>
               <p className="mt-7 max-w-2xl text-lg leading-8 text-muted-foreground sm:text-xl">
-                White-label WordPress development for agencies and prime contractors competing for
-                demanding RFPs. Clean custom code, careful standards and calm delivery—under your
-                brand.
+                Independent, white-label WordPress development for agencies and prime contractors.
+                Clean custom code, careful standards, and calm delivery—under your brand.
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-5">
                 <Button asChild className="h-12 px-5">
@@ -279,14 +347,14 @@ function Index() {
         </section>
 
         <section id="about" aria-labelledby="about-title" className="scroll-mt-24">
-          <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 sm:py-28 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24 lg:px-10 lg:py-32">
+          <div className="mx-auto grid max-w-7xl gap-12 px-5 pt-16 pb-12 sm:px-8 sm:pt-20 sm:pb-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24 lg:px-10 lg:pt-24 lg:pb-16">
             <div>
               <p className="font-mono text-xs text-muted-foreground">01 / ABOUT</p>
               <h2 id="about-title" className="mt-5 max-w-md text-4xl font-semibold leading-tight sm:text-5xl">
                 Engineering that holds up after the pitch.
               </h2>
               <div className="mt-10 flex items-end gap-4 border-t border-border pt-6">
-                <span className="font-display text-7xl leading-none">4+</span>
+                <span className="font-display text-7xl leading-none">3+</span>
                 <span className="max-w-36 pb-1 text-sm leading-5 text-muted-foreground">
                   years building and shipping WordPress projects
                 </span>
@@ -300,9 +368,8 @@ function Index() {
                 builds your team can confidently review, sign off and hand over.
               </p>
               <p className="mt-5 max-w-2xl leading-7 text-muted-foreground">
-                My work spans custom themes and Gutenberg blocks, ACF Pro, clean PHP and Tailwind.
-                Laravel and deeper PHP backend work bring full-stack engineering discipline when a
-                project needs more than the front end.
+                My work centers on custom WordPress builds, Elementor, ACF and ACF Pro. Laravel is
+                a secondary strength for projects that need broader application work.
               </p>
 
               <div className="mt-9 grid gap-0 border-y border-border sm:grid-cols-2">
@@ -312,8 +379,8 @@ function Index() {
                     Standards, not shortcuts
                   </div>
                   <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                    WCAG 2.1 AA accessibility, OWASP security practices, semantic markup and
-                    Core Web Vitals built into the work.
+                    Accessibility standards, semantic markup, OWASP web security practices, and
+                    performance considerations are part of the work.
                   </p>
                 </div>
                 <div className="py-5 sm:pl-6">
@@ -329,23 +396,29 @@ function Index() {
               </div>
 
               <div className="mt-6 flex flex-wrap gap-2" aria-label="Technical specialties">
-                {["Custom themes", "Gutenberg", "ACF Pro", "PHP", "Tailwind", "Laravel"].map(
-                  (skill) => (
-                    <span
-                      key={skill}
-                      className="border border-border px-3 py-1.5 font-mono text-[0.6875rem] text-muted-foreground"
-                    >
-                      {skill}
-                    </span>
-                  ),
-                )}
+                {[
+                  "Custom WordPress",
+                  "Custom themes",
+                  "WooCommerce",
+                  "Elementor",
+                  "ACF",
+                  "ACF Pro",
+                  "Laravel",
+                ].map((skill) => (
+                  <span
+                    key={skill}
+                    className="border border-border px-3 py-1.5 font-mono text-[0.6875rem] text-muted-foreground"
+                  >
+                    {skill}
+                  </span>
+                ))}
               </div>
             </div>
           </div>
         </section>
 
         <section id="case-studies" aria-labelledby="case-studies-title" className="scroll-mt-24 bg-muted/50">
-          <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-28 lg:px-10 lg:py-32">
+          <div className="mx-auto max-w-7xl px-5 pt-16 pb-10 sm:px-8 sm:pt-20 sm:pb-14 lg:px-10 lg:pt-24 lg:pb-14">
             <div className="mb-14 grid gap-6 sm:grid-cols-[0.8fr_1.2fr] sm:items-end">
               <div>
                 <p className="font-mono text-xs text-muted-foreground">02 / SELECTED WORK</p>
@@ -354,35 +427,60 @@ function Index() {
                 </h2>
               </div>
               <p className="max-w-xl text-base leading-7 text-muted-foreground sm:justify-self-end">
-                Four different briefs, one consistent approach: thoughtful WordPress engineering,
-                clear content structure and a dependable handoff.
+                Nine projects across commerce, wholesale, property, logistics, consultancy, and
+                healthcare—built with clear structure and dependable handoffs.
               </p>
             </div>
 
             <div>
               {projects.map((project, index) => (
                 <article
-                  key={project.domain}
-                  className="grid gap-8 border-t border-border py-10 lg:grid-cols-2 lg:gap-12 lg:py-12"
+                  key={project.number}
+                  className="grid gap-8 border-t border-border py-8 lg:grid-cols-2 lg:gap-12 lg:py-9"
                 >
                   <div className={index % 2 === 1 ? "lg:order-2" : undefined}>
-                    <a
-                      href={project.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`Visit ${project.name} website`}
-                      className="group block overflow-hidden border border-border bg-background"
-                    >
-                      <img
-                        src={project.image}
-                        alt={project.alt}
-                        width="1440"
-                        height="960"
-                        loading="lazy"
-                        decoding="async"
-                        className="aspect-[3/2] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-                      />
-                    </a>
+                    {project.image ? (
+                      project.url ? (
+                        <a
+                          href={project.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`Visit ${project.name} website`}
+                          className="group block overflow-hidden border border-border bg-background"
+                        >
+                          <img
+                            src={project.image}
+                            alt={project.alt}
+                            width="1440"
+                            height="960"
+                            loading="lazy"
+                            decoding="async"
+                            className="aspect-[2/1] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                          />
+                        </a>
+                      ) : (
+                        <div className="overflow-hidden border border-border bg-background">
+                          <img
+                            src={project.image}
+                            alt={project.alt}
+                            width="1440"
+                            height="960"
+                            loading="lazy"
+                            decoding="async"
+                            className="aspect-[2/1] w-full object-cover object-top"
+                          />
+                        </div>
+                      )
+                    ) : (
+                      <div className="flex aspect-[2/1] flex-col justify-end border border-border bg-background p-6 sm:p-8">
+                        <p className="font-mono text-[0.6875rem] text-muted-foreground">
+                          {project.coverLabel}
+                        </p>
+                        <p className="mt-3 max-w-md text-2xl font-semibold leading-tight sm:text-3xl">
+                          {project.name}
+                        </p>
+                      </div>
+                    )}
                     <div className="mt-3 flex items-center justify-between gap-4 font-mono text-[0.6875rem] text-muted-foreground">
                       <span>{project.sector}</span>
                       <span>WORDPRESS / {project.number}</span>
@@ -395,14 +493,16 @@ function Index() {
                         <p className="font-mono text-xs text-muted-foreground">PROJECT {project.number}</p>
                         <h3 className="mt-2 text-3xl font-semibold">{project.name}</h3>
                       </div>
-                      <a
-                        href={project.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-2 py-1 text-sm text-muted-foreground hover:text-foreground"
-                      >
-                        {project.domain} <ArrowUpRight aria-hidden="true" className="size-4" />
-                      </a>
+                      {project.url && project.domain ? (
+                        <a
+                          href={project.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-2 py-1 text-sm text-muted-foreground hover:text-foreground"
+                        >
+                          {project.domain} <ArrowUpRight aria-hidden="true" className="size-4" />
+                        </a>
+                      ) : null}
                     </div>
 
                     <div className="mt-7 grid gap-6 sm:grid-cols-2">
@@ -429,7 +529,7 @@ function Index() {
                     </div>
 
                     <div className="mt-6 border-l-2 border-accent pl-4">
-                      <h4 className="font-mono text-[0.6875rem] text-muted-foreground">WHITE-LABEL IMPACT</h4>
+                      <h4 className="font-mono text-[0.6875rem] text-muted-foreground">DELIVERY VALUE</h4>
                       <p className="mt-2 text-sm leading-6 text-muted-foreground">{project.impact}</p>
                     </div>
                   </div>
@@ -440,7 +540,7 @@ function Index() {
         </section>
 
         <section id="agency-partner" aria-labelledby="partner-title" className="scroll-mt-24">
-          <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-28 lg:px-10 lg:py-32">
+          <div className="mx-auto max-w-7xl px-5 pt-16 pb-12 sm:px-8 sm:pt-20 sm:pb-16 lg:px-10 lg:pt-24 lg:pb-16">
             <div className="grid gap-8 border-b border-border pb-10 sm:grid-cols-[0.85fr_1.15fr] sm:items-end">
               <div>
                 <p className="font-mono text-xs text-muted-foreground">03 / AGENCY PARTNER</p>
@@ -459,13 +559,13 @@ function Index() {
                 {
                   icon: Layers3,
                   title: "Flexible capacity",
-                  text: "Project-based overflow when a deadline is tight, or dedicated monthly retainer support when the pipeline is steady.",
-                  note: "PROJECT OR RETAINER",
+                  text: "Project-based support when deadlines tighten, or ongoing build capacity as your pipeline changes.",
+                  note: "PROJECT-BASED · ONGOING",
                 },
                 {
                   icon: ShieldCheck,
                   title: "Fully white-label",
-                  text: "100% NDA confidentiality. I work under your name, follow your review process and keep delivery inside your workflow.",
+                  text: "I work behind the scenes under your name, follow your review process and fit into your delivery workflow.",
                   note: "NDA · GIT · PR REVIEWS",
                 },
                 {
@@ -510,7 +610,7 @@ function Index() {
         </section>
 
         <section id="testimonials" aria-labelledby="testimonials-title" className="scroll-mt-24 bg-muted/50">
-          <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-28 lg:px-10 lg:py-32">
+          <div className="mx-auto max-w-7xl px-5 pt-16 pb-12 sm:px-8 sm:pt-20 sm:pb-16 lg:px-10 lg:pt-24 lg:pb-16">
             <div className="mb-12 flex flex-wrap items-end justify-between gap-5">
               <div>
                 <p className="font-mono text-xs text-muted-foreground">04 / KIND WORDS</p>
@@ -538,12 +638,12 @@ function Index() {
         </section>
 
         <section id="contact" aria-labelledby="contact-title" className="scroll-mt-24 bg-primary text-primary-foreground">
-          <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28">
+          <div className="mx-auto max-w-7xl px-5 pt-16 pb-10 sm:px-8 sm:pt-20 sm:pb-12 lg:px-10 lg:pt-24 lg:pb-14">
             <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
               <div>
                 <p className="font-mono text-xs text-primary-foreground/65">05 / DIRECT CONNECT</p>
                 <h2 id="contact-title" className="mt-5 max-w-3xl text-4xl font-semibold leading-tight sm:text-6xl">
-                  Have a bid to build?
+                  Have a project to build?
                 </h2>
                 <p className="mt-5 max-w-xl text-base leading-7 text-primary-foreground/75">
                   Tell me what you’re working on. We can talk through the brief, the timeline and
@@ -553,7 +653,7 @@ function Index() {
               <div className="flex flex-col items-start gap-4 lg:pb-1">
                 <span className="mb-5 inline-flex items-center gap-2 border border-primary-foreground/20 px-3 py-2 text-xs text-primary-foreground/85">
                   <span className="size-2 rounded-full bg-accent" aria-hidden="true" />
-                  Available for agency overflow &amp; RFP projects
+                  Available for agency overflow &amp; WordPress builds
                 </span>
                 <Button asChild className="h-12 bg-accent px-5 text-accent-foreground hover:bg-accent/90">
                   <a href="mailto:hafez.risad@gmail.com">
@@ -568,14 +668,6 @@ function Index() {
                 White-label work. Clear communication. Clean handoffs.
               </p>
               <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm">
-                <a
-                  href="https://hm-risad.webflow.io"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 text-primary-foreground/75 hover:text-primary-foreground"
-                >
-                  Existing portfolio <ArrowUpRight aria-hidden="true" className="size-4" />
-                </a>
                 <a
                   href="mailto:hafez.risad@gmail.com"
                   className="text-primary-foreground/75 hover:text-primary-foreground"
