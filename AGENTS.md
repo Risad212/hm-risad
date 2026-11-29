@@ -30,3 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 Keep the portfolio as one anchored page at `/`, with page-specific metadata on its leaf route, because its requested navigation and content are single-page.
+
+Keep featured and archived project data with the archive-filter helper in `src/lib/portfolio-projects.ts` so project selection and filtering stay testable independently of page rendering.
