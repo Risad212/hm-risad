@@ -14,153 +14,21 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import applypointSite from "@/assets/applypoint-site.png.asset.json";
-import bidesheJaboSite from "@/assets/bideshe-jabo.png.asset.json";
-import redMermaidSite from "@/assets/red-mermaid-site.png.asset.json";
-import rplApartmentsSite from "@/assets/rpl-apartments.webp.asset.json";
-import sonaliBazarSite from "@/assets/sonali-bazar-case.png.asset.json";
+import {
+  archiveFilters,
+  archiveProjects,
+  featuredProjects,
+  filterArchiveProjects,
+  type ArchiveFilter,
+} from "@/lib/portfolio-projects";
 
 const navigation = [
   { label: "About", href: "#about" },
   { label: "Case studies", href: "#case-studies" },
+  { label: "Project archive", href: "#project-archive" },
   { label: "Agency partner", href: "#agency-partner" },
   { label: "Testimonials", href: "#testimonials" },
   { label: "Contact", href: "#contact" },
-];
-
-const projects = [
-  {
-    number: "01",
-    name: "Sonali Bazar",
-    domain: "sonalibazar.com",
-    url: "https://sonalibazar.com",
-    sector: "WooCommerce retail",
-    image: sonaliBazarSite.url,
-    alt: "Sonali Bazar online store homepage and product catalogue",
-    challenge:
-      "A high-volume product range needed to feel easy to browse, with less friction between finding an item and completing checkout.",
-    solution:
-      "A WooCommerce storefront built around catalogue structure, dynamic product discovery and a streamlined path to purchase.",
-    specs: ["WooCommerce", "Complex product catalogues", "Dynamic filtering", "Fast checkout"],
-    impact:
-      "The agency gains a capable commerce build partner while keeping its focus on the client, the brief and the wider campaign.",
-  },
-  {
-    number: "02",
-    name: "Red Mermaid",
-    domain: "redmermaid.com.au",
-    url: "https://redmermaid.com.au",
-    sector: "International wholesale",
-    image: redMermaidSite.url,
-    alt: "Red Mermaid seafood wholesale homepage with its product range and navigation",
-    challenge:
-      "An international B2B brand needed to present its product range clearly and support future content and search growth.",
-    solution:
-      "A structured WordPress platform with custom content groupings, clear product navigation and semantic page markup.",
-    specs: ["Custom post structures", "Semantic HTML", "SEO-ready markup", "Responsive WordPress"],
-    impact:
-      "A cohesive wholesale presence the agency can confidently present under its own brand, without adding internal build pressure.",
-  },
-  {
-    number: "03",
-    name: "ApplyPoint",
-    domain: "applypoint.org",
-    url: "https://applypoint.org",
-    sector: "Education & consultancy",
-    image: applypointSite.url,
-    alt: "ApplyPoint education consultancy homepage and study application messaging",
-    challenge:
-      "Prospective students needed a more direct route from exploring study options to starting an application conversation.",
-    solution:
-      "A focused WordPress journey with multi-step application enquiries, service-led page structure and performance-minded delivery.",
-    specs: ["Multi-step inquiry funnel", "Custom WordPress", "Mobile-first journeys", "Performance-minded build"],
-    impact:
-      "A reliable production partner helps the agency move from approved direction to a finished client experience with less handoff friction.",
-  },
-  {
-    number: "04",
-    name: "Perfume Chemical",
-    sector: "B2B chemical & perfume supply",
-    coverLabel: "B2B CHEMICAL & PERFUME SUPPLY",
-    challenge:
-      "Trade buyers need a clear way to understand a specialist chemical and fragrance supply business.",
-    solution:
-      "A product-focused WordPress presentation that keeps the business offering and key information easy to scan.",
-    specs: ["Custom WordPress", "B2B content structure", "Product-focused navigation", "Accessible markup"],
-    impact:
-      "A considered supplier website gives the agency a clear, reviewable handoff for a specialist business.",
-  },
-  {
-    number: "05",
-    name: "RPL Apartments",
-    domain: "rpl-apartments.com",
-    url: "https://www.rpl-apartments.com",
-    sector: "Real estate & property",
-    image: rplApartmentsSite.url,
-    alt: "RPL Apartments real estate and residential property website",
-    challenge:
-      "Property information should be easy to navigate for people comparing apartments and locations.",
-    solution:
-      "A property-led WordPress site with clear page hierarchy and a straightforward route through the offering.",
-    specs: ["Custom WordPress", "Property content structure", "Clear page hierarchy", "Responsive delivery"],
-    impact:
-      "The finished site presents property information in a clear format that is straightforward for the agency to hand over.",
-  },
-  {
-    number: "06",
-    name: "Glocal",
-    sector: "Logistics & supply chain",
-    coverLabel: "LOGISTICS · SUPPLY CHAIN",
-    challenge:
-      "A logistics and supply chain business needs its services and operating focus to read clearly to business clients.",
-    solution:
-      "A service-led WordPress presentation that gives the business information a clear, consistent structure.",
-    specs: ["Custom WordPress", "Service-led structure", "Semantic content hierarchy", "Accessibility-minded delivery"],
-    impact:
-      "A structured web presence helps agency teams deliver a focused business site without unnecessary complexity.",
-  },
-  {
-    number: "07",
-    name: "Bideshe Jabo",
-    domain: "bideshejabo.com",
-    url: "https://www.bideshejabo.com",
-    sector: "Consultancy",
-    image: bidesheJaboSite.url,
-    alt: "Bideshe Jabo consultancy website",
-    challenge:
-      "Consultancy services need to be presented in a way that helps prospective clients find the information they need.",
-    solution:
-      "A focused WordPress build with a service-first content structure and a clear path through the site.",
-    specs: ["Custom WordPress", "Consultancy content structure", "Clear navigation", "Responsive delivery"],
-    impact:
-      "The agency receives a clear, maintainable site that is ready for review and handover.",
-  },
-  {
-    number: "08",
-    name: "Zello (XELO)",
-    sector: "Multi-currency & multi-network",
-    coverLabel: "MULTI-CURRENCY · MULTI-NETWORK",
-    challenge:
-      "Multiple agency teams needed a consistent WordPress foundation that could support different currencies and networks across 25+ sites.",
-    solution:
-      "A ThemeForest-based WordPress project configured for multi-currency, multi-network use and managed across 25+ Elementor sites.",
-    specs: ["WordPress", "ThemeForest-based", "Multi-currency", "Multi-network · 25+ Elementor sites"],
-    impact:
-      "A shared build approach supported delivery across multiple agency partners and a large Elementor-managed site group.",
-  },
-  {
-    number: "09",
-    name: "DocAid",
-    sector: "Healthcare & clinic",
-    coverLabel: "HEALTHCARE · CLINIC",
-    challenge:
-      "Healthcare and clinic information needs to feel clear, trustworthy, and easy for visitors to navigate.",
-    solution:
-      "A WordPress project focused on presenting clinic information with a straightforward, accessible content structure.",
-    specs: ["WordPress", "Healthcare / clinic", "Service-led structure", "Accessibility-minded content"],
-    impact:
-      "A calm, organized presentation gives agency teams a clear foundation to review and hand over.",
-  },
 ];
 
 const standards = [
@@ -208,6 +76,8 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeArchiveFilter, setActiveArchiveFilter] = useState<ArchiveFilter>("All projects");
+  const visibleArchiveProjects = filterArchiveProjects(activeArchiveFilter);
 
   return (
     <div id="top" className="min-h-screen bg-background text-foreground">
@@ -368,8 +238,8 @@ function Index() {
                 builds your team can confidently review, sign off and hand over.
               </p>
               <p className="mt-5 max-w-2xl leading-7 text-muted-foreground">
-                My work centers on custom WordPress builds, Elementor, ACF and ACF Pro. Laravel is
-                a secondary strength for projects that need broader application work.
+                My work centers on custom WordPress builds, themes, WooCommerce, Elementor and ACF,
+                shaped around the content and workflows each client needs.
               </p>
 
               <div className="mt-9 grid gap-0 border-y border-border sm:grid-cols-2">
@@ -402,8 +272,6 @@ function Index() {
                   "WooCommerce",
                   "Elementor",
                   "ACF",
-                  "ACF Pro",
-                  "Laravel",
                 ].map((skill) => (
                   <span
                     key={skill}
@@ -418,8 +286,8 @@ function Index() {
         </section>
 
         <section id="case-studies" aria-labelledby="case-studies-title" className="scroll-mt-24 bg-muted/50">
-          <div className="mx-auto max-w-7xl px-5 pt-16 pb-10 sm:px-8 sm:pt-20 sm:pb-14 lg:px-10 lg:pt-24 lg:pb-14">
-            <div className="mb-14 grid gap-6 sm:grid-cols-[0.8fr_1.2fr] sm:items-end">
+          <div className="mx-auto max-w-7xl px-5 pt-16 pb-10 sm:px-8 sm:pt-20 sm:pb-12 lg:px-10 lg:pt-24 lg:pb-12">
+            <div className="mb-10 grid gap-6 sm:grid-cols-[0.8fr_1.2fr] sm:items-end">
               <div>
                 <p className="font-mono text-xs text-muted-foreground">02 / SELECTED WORK</p>
                 <h2 id="case-studies-title" className="mt-5 text-4xl font-semibold sm:text-5xl">
@@ -427,15 +295,14 @@ function Index() {
                 </h2>
               </div>
               <p className="max-w-xl text-base leading-7 text-muted-foreground sm:justify-self-end">
-                Nine projects across commerce, wholesale, property, logistics, consultancy, and
-                healthcare—built with clear structure and dependable handoffs.
+                Three selected WordPress projects, built with clear structure and dependable handoffs.
               </p>
             </div>
 
             <div>
-              {projects.map((project, index) => (
+              {featuredProjects.map((project, index) => (
                 <article
-                  key={project.number}
+                  key={project.name}
                   className="grid gap-8 border-t border-border py-8 lg:grid-cols-2 lg:gap-12 lg:py-9"
                 >
                   <div className={index % 2 === 1 ? "lg:order-2" : undefined}>
@@ -450,7 +317,7 @@ function Index() {
                         >
                           <img
                             src={project.image}
-                            alt={project.alt}
+                            alt={project.alt ?? project.name}
                             width="1440"
                             height="960"
                             loading="lazy"
@@ -462,7 +329,7 @@ function Index() {
                         <div className="overflow-hidden border border-border bg-background">
                           <img
                             src={project.image}
-                            alt={project.alt}
+                            alt={project.alt ?? project.name}
                             width="1440"
                             height="960"
                             loading="lazy"
@@ -483,14 +350,16 @@ function Index() {
                     )}
                     <div className="mt-3 flex items-center justify-between gap-4 font-mono text-[0.6875rem] text-muted-foreground">
                       <span>{project.sector}</span>
-                      <span>WORDPRESS / {project.number}</span>
+                      <span>WORDPRESS / {String(index + 1).padStart(2, "0")}</span>
                     </div>
                   </div>
 
                   <div className={index % 2 === 1 ? "lg:order-1" : undefined}>
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div>
-                        <p className="font-mono text-xs text-muted-foreground">PROJECT {project.number}</p>
+                        <p className="font-mono text-xs text-muted-foreground">
+                          PROJECT {String(index + 1).padStart(2, "0")}
+                        </p>
                         <h3 className="mt-2 text-3xl font-semibold">{project.name}</h3>
                       </div>
                       {project.url && project.domain ? (
@@ -536,6 +405,135 @@ function Index() {
                 </article>
               ))}
             </div>
+
+            <div className="mt-2 flex justify-end">
+              <Button variant="outline" asChild>
+                <a href="#project-archive">
+                  View all projects <ArrowDownRight aria-hidden="true" />
+                </a>
+              </Button>
+            </div>
+          </div>
+        </section>
+
+        <section id="project-archive" aria-labelledby="project-archive-title" className="scroll-mt-24">
+          <div className="mx-auto max-w-7xl px-5 pt-14 pb-12 sm:px-8 sm:pt-16 sm:pb-14 lg:px-10 lg:pt-20 lg:pb-16">
+            <div className="grid gap-6 sm:grid-cols-[0.8fr_1.2fr] sm:items-end">
+              <div>
+                <p className="font-mono text-xs text-muted-foreground">03 / PROJECT ARCHIVE</p>
+                <h2 id="project-archive-title" className="mt-5 text-4xl font-semibold sm:text-5xl">
+                  More work, by category.
+                </h2>
+              </div>
+              <p className="max-w-xl text-base leading-7 text-muted-foreground sm:justify-self-end">
+                Additional WordPress projects across commerce, education, property and business services.
+              </p>
+            </div>
+
+            <div className="mt-7 flex flex-wrap gap-2" role="group" aria-label="Filter project archive">
+              {archiveFilters.map((filter) => (
+                <Button
+                  key={filter}
+                  type="button"
+                  size="sm"
+                  variant={activeArchiveFilter === filter ? "default" : "outline"}
+                  aria-pressed={activeArchiveFilter === filter}
+                  onClick={() => setActiveArchiveFilter(filter)}
+                >
+                  {filter}
+                </Button>
+              ))}
+            </div>
+            <p className="sr-only" aria-live="polite">
+              {visibleArchiveProjects.length} projects shown.
+            </p>
+
+            <div className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {visibleArchiveProjects.map((project) => (
+                <article key={project.name} className="overflow-hidden border border-border bg-background">
+                  {project.image ? (
+                    project.url ? (
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Visit ${project.name} website`}
+                        className="group block overflow-hidden"
+                      >
+                        <img
+                          src={project.image}
+                          alt={project.alt ?? project.name}
+                          width="1440"
+                          height="960"
+                          loading="lazy"
+                          decoding="async"
+                          className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                        />
+                      </a>
+                    ) : (
+                      <img
+                        src={project.image}
+                        alt={project.alt ?? project.name}
+                        width="1440"
+                        height="960"
+                        loading="lazy"
+                        decoding="async"
+                        className="aspect-[16/10] w-full object-cover object-top"
+                      />
+                    )
+                  ) : (
+                    <div className="flex aspect-[16/10] flex-col justify-end border-b border-border p-5">
+                      <p className="font-mono text-[0.6875rem] text-muted-foreground">{project.coverLabel}</p>
+                      <p className="mt-2 text-xl font-semibold">{project.name}</p>
+                    </div>
+                  )}
+
+                  <div className="p-5">
+                    <p className="font-mono text-[0.625rem] text-muted-foreground">{project.sector}</p>
+                    <div className="mt-2 flex items-start justify-between gap-3">
+                      <h3 className="text-xl font-semibold">{project.name}</h3>
+                      {project.url && project.domain ? (
+                        <a
+                          href={project.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`Visit ${project.domain}`}
+                          className="shrink-0 text-muted-foreground hover:text-foreground"
+                        >
+                          <ArrowUpRight aria-hidden="true" className="size-5" />
+                        </a>
+                      ) : null}
+                    </div>
+
+                    <details className="mt-4 border-t border-border pt-4">
+                      <summary className="cursor-pointer text-sm font-medium">Project details</summary>
+                      <div className="mt-4 space-y-4">
+                        <div>
+                          <h4 className="font-mono text-[0.625rem] text-muted-foreground">THE BRIEF</h4>
+                          <p className="mt-1 text-sm leading-6">{project.challenge}</p>
+                        </div>
+                        <div>
+                          <h4 className="font-mono text-[0.625rem] text-muted-foreground">THE BUILD</h4>
+                          <p className="mt-1 text-sm leading-6">{project.solution}</p>
+                        </div>
+                        <div>
+                          <h4 className="font-mono text-[0.625rem] text-muted-foreground">TECHNICAL NOTES</h4>
+                          <ul className="mt-2 space-y-1">
+                            {project.specs.map((spec) => (
+                              <li key={spec} className="text-xs leading-5 text-muted-foreground">{spec}</li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div>
+                          <h4 className="font-mono text-[0.625rem] text-muted-foreground">DELIVERY VALUE</h4>
+                          <p className="mt-1 text-sm leading-6 text-muted-foreground">{project.impact}</p>
+                        </div>
+                      </div>
+                    </details>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -543,7 +541,7 @@ function Index() {
           <div className="mx-auto max-w-7xl px-5 pt-16 pb-12 sm:px-8 sm:pt-20 sm:pb-16 lg:px-10 lg:pt-24 lg:pb-16">
             <div className="grid gap-8 border-b border-border pb-10 sm:grid-cols-[0.85fr_1.15fr] sm:items-end">
               <div>
-                <p className="font-mono text-xs text-muted-foreground">03 / AGENCY PARTNER</p>
+                <p className="font-mono text-xs text-muted-foreground">04 / AGENCY PARTNER</p>
                 <h2 id="partner-title" className="mt-5 max-w-xl text-4xl font-semibold leading-tight sm:text-5xl">
                   Extra delivery capacity. No extra noise.
                 </h2>
@@ -613,7 +611,7 @@ function Index() {
           <div className="mx-auto max-w-7xl px-5 pt-16 pb-12 sm:px-8 sm:pt-20 sm:pb-16 lg:px-10 lg:pt-24 lg:pb-16">
             <div className="mb-12 flex flex-wrap items-end justify-between gap-5">
               <div>
-                <p className="font-mono text-xs text-muted-foreground">04 / KIND WORDS</p>
+                <p className="font-mono text-xs text-muted-foreground">05 / KIND WORDS</p>
                 <h2 id="testimonials-title" className="mt-5 text-4xl font-semibold sm:text-5xl">
                   A partner teams trust.
                 </h2>
@@ -641,7 +639,7 @@ function Index() {
           <div className="mx-auto max-w-7xl px-5 pt-16 pb-10 sm:px-8 sm:pt-20 sm:pb-12 lg:px-10 lg:pt-24 lg:pb-14">
             <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
               <div>
-                <p className="font-mono text-xs text-primary-foreground/65">05 / DIRECT CONNECT</p>
+                <p className="font-mono text-xs text-primary-foreground/65">06 / DIRECT CONNECT</p>
                 <h2 id="contact-title" className="mt-5 max-w-3xl text-4xl font-semibold leading-tight sm:text-6xl">
                   Have a project to build?
                 </h2>

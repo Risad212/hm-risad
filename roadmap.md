@@ -5,6 +5,6 @@
 - [x] Add all nine requested projects, using verified screenshots and text-only cards where references conflict or are missing.
 - [x] Tighten section spacing while preserving testimonials, visual style, and email-only contact.
 - [x] Verify desktop/mobile presentation, page metadata, tests, and preview diagnostics.
-- [ ] Add verified links or screenshots for Perfume Chemical, Glocal, Zello (XELO), and DocAid after the user supplies them.
+- [ ] Add verified links or screenshots for Perfume Chemical, Glocal, and DocAid after the user supplies them.
 - [x] Update saved portfolio requirements to limit the featured work to three and require a separate filterable archive.
-- [ ] Reorganize the portfolio into three featured projects and a separate category-filtered archive; confirm whether Docket means DocAid.
+- [ ] Reorganize the portfolio into three featured projects and a separate category-filtered archive.

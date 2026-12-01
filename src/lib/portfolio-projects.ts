@@ -7,7 +7,7 @@ import sonaliBazarSite from "@/assets/sonali-bazar-case.png.asset.json";
 export interface PortfolioProject {
   name: string;
   sector: string;
-  category: Exclude<ArchiveFilter, "All projects">;
+  category?: ArchiveCategory;
   url?: string;
   domain?: string;
   image?: string;
@@ -19,24 +19,23 @@ export interface PortfolioProject {
   impact: string;
 }
 
-export const archiveFilters = [
-  "All projects",
+export const archiveCategories = [
   "Wholesale",
   "Education",
   "B2B",
   "Property",
   "Logistics",
   "Consultancy",
-  "Agency work",
 ] as const;
 
+export type ArchiveCategory = (typeof archiveCategories)[number];
+export const archiveFilters = ["All projects", ...archiveCategories] as const;
 export type ArchiveFilter = (typeof archiveFilters)[number];
 
 export const featuredProjects: PortfolioProject[] = [
   {
     name: "Sunlight Mortgage",
     sector: "Mortgage services",
-    category: "B2B",
     url: "https://sunlight-mortgage.com/",
     domain: "sunlight-mortgage.com",
     coverLabel: "MORTGAGE SERVICES",
@@ -51,7 +50,6 @@ export const featuredProjects: PortfolioProject[] = [
   {
     name: "DocAid",
     sector: "Healthcare & clinic",
-    category: "Education",
     coverLabel: "HEALTHCARE · CLINIC",
     challenge:
       "Healthcare and clinic information needs to feel clear, trustworthy, and easy for visitors to navigate.",
@@ -64,7 +62,6 @@ export const featuredProjects: PortfolioProject[] = [
   {
     name: "Sonali Bazar",
     sector: "WooCommerce retail",
-    category: "B2B",
     url: "https://sonalibazar.com",
     domain: "sonalibazar.com",
     image: sonaliBazarSite.url,
@@ -174,19 +171,6 @@ export const archiveProjects: PortfolioProject[] = [
     specs: ["Custom WordPress", "Consultancy content structure", "Clear navigation", "Responsive delivery"],
     impact:
       "The agency receives a clear, maintainable site that is ready for review and handover.",
-  },
-  {
-    name: "Zello (XELO)",
-    sector: "Multi-currency & multi-network",
-    category: "Agency work",
-    coverLabel: "MULTI-CURRENCY · MULTI-NETWORK",
-    challenge:
-      "Multiple agency teams needed a consistent WordPress foundation that could support different currencies and networks across 25+ sites.",
-    solution:
-      "A ThemeForest-based WordPress project configured for multi-currency, multi-network use and managed across 25+ Elementor sites.",
-    specs: ["WordPress", "ThemeForest-based", "Multi-currency", "Multi-network · 25+ Elementor sites"],
-    impact:
-      "A shared build approach supported delivery across multiple agency partners and a large Elementor-managed site group.",
   },
 ];
 
