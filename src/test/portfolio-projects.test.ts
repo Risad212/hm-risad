@@ -22,6 +22,7 @@ describe("portfolio project groups", () => {
       "ApplyPoint",
       "Perfume Chemical",
       "RPL Apartments",
+      "Homeington Land Developments",
       "Glocal",
       "Bideshe Jabo",
     ]);
@@ -31,12 +32,16 @@ describe("portfolio project groups", () => {
   });
 
   it("filters only the archive while the all-projects filter returns every archive entry", () => {
-    expect(filterArchiveProjects("All projects")).toHaveLength(6);
+    expect(filterArchiveProjects("All projects")).toHaveLength(7);
     expect(filterArchiveProjects("Wholesale").map((project) => project.name)).toEqual([
       "Red Mermaid",
     ]);
     expect(filterArchiveProjects("B2B").map((project) => project.name)).toEqual([
       "Perfume Chemical",
+    ]);
+    expect(filterArchiveProjects("Property").map((project) => project.name)).toEqual([
+      "RPL Apartments",
+      "Homeington Land Developments",
     ]);
   });
 });

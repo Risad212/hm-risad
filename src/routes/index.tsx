@@ -16,7 +16,6 @@ import {
 import { Button } from "@/components/ui/button";
 import {
   archiveFilters,
-  archiveProjects,
   featuredProjects,
   filterArchiveProjects,
   type ArchiveFilter,

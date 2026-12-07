@@ -8,3 +8,4 @@
 - [ ] Add verified links or screenshots for Perfume Chemical, Glocal, and DocAid after the user supplies them.
 - [x] Update saved portfolio requirements to limit the featured work to three and require a separate filterable archive.
 - [ ] Reorganize the portfolio into three featured projects and a separate category-filtered archive.
+- [ ] Add Homeington as a case study in the project archive after verifying its reference and details.

@@ -1,5 +1,6 @@
 import applypointSite from "@/assets/applypoint-site.png.asset.json";
 import bidesheJaboSite from "@/assets/bideshe-jabo.png.asset.json";
+import homeingtonSite from "@/assets/homeington-site.png.asset.json";
 import redMermaidSite from "@/assets/red-mermaid-site.png.asset.json";
 import rplApartmentsSite from "@/assets/rpl-apartments.webp.asset.json";
 import sonaliBazarSite from "@/assets/sonali-bazar-case.png.asset.json";
@@ -141,6 +142,23 @@ export const archiveProjects: PortfolioProject[] = [
     specs: ["Custom WordPress", "Property content structure", "Clear page hierarchy", "Responsive delivery"],
     impact:
       "The finished site presents property information in a clear format that is straightforward for the agency to hand over.",
+  },
+  {
+    name: "Homeington Land Developments",
+    sector: "Land development",
+    category: "Property",
+    url: "https://homeington.com.au/",
+    domain: "homeington.com.au",
+    image: homeingtonSite.url,
+    alt: "Homeington Land Developments homepage with an aerial view of a development site",
+    coverLabel: "LAND DEVELOPMENT · AUSTRALIA",
+    challenge:
+      "A broad mix of land services and active development projects needs to be easy to navigate for landowners and partners.",
+    solution:
+      "A WordPress and Elementor site organizes service areas, showcases developments and explains the path from planning through delivery.",
+    specs: ["WordPress", "Elementor", "Service structure", "Project showcase"],
+    impact:
+      "Gives visitors a clear overview of services and current developments before they make contact.",
   },
   {
     name: "Glocal",
