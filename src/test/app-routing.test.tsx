@@ -14,4 +14,12 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches a project detail page for /projects/:slug", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/projects/sonali-bazar");
+
+    expect(matches.at(-1)?.routeId).toBe("/projects/$slug");
+  });
 });

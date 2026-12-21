@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowDownRight,
   ArrowRight,
@@ -27,13 +27,24 @@ const navigation = [
   { label: "Project archive", href: "#project-archive" },
   { label: "Agency partner", href: "#agency-partner" },
   { label: "Testimonials", href: "#testimonials" },
-  { label: "Contact", href: "#contact" },
 ];
 
 const standards = [
-  { number: "01", title: "Clean custom code", text: "Purpose-built WordPress themes and maintainable PHP." },
-  { number: "02", title: "Accessibility standards", text: "Semantic markup and accessibility considered throughout." },
-  { number: "03", title: "OWASP security practices", text: "Security-minded implementation from the start." },
+  {
+    number: "01",
+    title: "Clean custom code",
+    text: "Purpose-built WordPress themes and maintainable PHP.",
+  },
+  {
+    number: "02",
+    title: "Accessibility standards",
+    text: "Semantic markup and accessibility considered throughout.",
+  },
+  {
+    number: "03",
+    title: "OWASP security practices",
+    text: "Security-minded implementation from the start.",
+  },
 ];
 
 const testimonials = [
@@ -156,7 +167,7 @@ function Index() {
 
       <main>
         <section aria-labelledby="intro-title" className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-            <div className="grid gap-10 border-b border-border pt-12 pb-8 sm:gap-12 sm:pt-20 sm:pb-16 lg:grid-cols-[minmax(0,1.45fr)_minmax(16rem,0.55fr)] lg:items-end lg:gap-16 lg:pt-24 lg:pb-20">
+          <div className="grid gap-10 border-b border-border pt-12 pb-8 sm:gap-12 sm:pt-20 sm:pb-16 lg:grid-cols-[minmax(0,1.45fr)_minmax(16rem,0.55fr)] lg:items-end lg:gap-16 lg:pt-24 lg:pb-20">
             <div>
               <p className="flex items-center gap-3 font-mono text-xs text-muted-foreground sm:text-sm">
                 <span className="size-2 rounded-full bg-accent" aria-hidden="true" />
@@ -188,15 +199,22 @@ function Index() {
             </div>
 
             <aside aria-label="Delivery standards" className="hidden lg:block lg:pb-2">
-              <p className="mb-4 font-mono text-xs text-muted-foreground">A BUILD PARTNER, NOT A BOTTLENECK</p>
+              <p className="mb-4 font-mono text-xs text-muted-foreground">
+                A BUILD PARTNER, NOT A BOTTLENECK
+              </p>
               <ol className="grid grid-cols-3 divide-x divide-border border-y border-border sm:block sm:divide-x-0 sm:divide-y">
                 {standards.map((standard) => (
-                  <li key={standard.number} className="grid grid-cols-1 content-start gap-1 py-3 pr-2 sm:grid-cols-[2.5rem_1fr] sm:gap-3 sm:py-4">
+                  <li
+                    key={standard.number}
+                    className="grid grid-cols-1 content-start gap-1 py-3 pr-2 sm:grid-cols-[2.5rem_1fr] sm:gap-3 sm:py-4"
+                  >
                     <span className="hidden pt-0.5 font-mono text-xs text-muted-foreground sm:block">
                       {standard.number}
                     </span>
                     <span>
-                      <span className="block text-xs font-semibold leading-5 sm:text-sm">{standard.title}</span>
+                      <span className="block text-xs font-semibold leading-5 sm:text-sm">
+                        {standard.title}
+                      </span>
                       <span className="mt-1 hidden text-sm leading-6 text-muted-foreground sm:block">
                         {standard.text}
                       </span>
@@ -219,7 +237,10 @@ function Index() {
           <div className="mx-auto grid max-w-7xl gap-12 px-5 pt-16 pb-12 sm:px-8 sm:pt-20 sm:pb-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24 lg:px-10 lg:pt-24 lg:pb-16">
             <div>
               <p className="font-mono text-xs text-muted-foreground">01 / ABOUT</p>
-              <h2 id="about-title" className="mt-5 max-w-md text-4xl font-semibold leading-tight sm:text-5xl">
+              <h2
+                id="about-title"
+                className="mt-5 max-w-md text-4xl font-semibold leading-tight sm:text-5xl"
+              >
                 Engineering that holds up after the pitch.
               </h2>
               <div className="mt-10 flex items-end gap-4 border-t border-border pt-6">
@@ -265,26 +286,26 @@ function Index() {
               </div>
 
               <div className="mt-6 flex flex-wrap gap-2" aria-label="Technical specialties">
-                {[
-                  "Custom WordPress",
-                  "Custom themes",
-                  "WooCommerce",
-                  "Elementor",
-                  "ACF",
-                ].map((skill) => (
-                  <span
-                    key={skill}
-                    className="border border-border px-3 py-1.5 font-mono text-[0.6875rem] text-muted-foreground"
-                  >
-                    {skill}
-                  </span>
-                ))}
+                {["Custom WordPress", "Custom themes", "WooCommerce", "Elementor", "ACF"].map(
+                  (skill) => (
+                    <span
+                      key={skill}
+                      className="border border-border px-3 py-1.5 font-mono text-[0.6875rem] text-muted-foreground"
+                    >
+                      {skill}
+                    </span>
+                  ),
+                )}
               </div>
             </div>
           </div>
         </section>
 
-        <section id="case-studies" aria-labelledby="case-studies-title" className="scroll-mt-24 bg-muted/50">
+        <section
+          id="case-studies"
+          aria-labelledby="case-studies-title"
+          className="scroll-mt-24 bg-muted/50"
+        >
           <div className="mx-auto max-w-7xl px-5 pt-16 pb-10 sm:px-8 sm:pt-20 sm:pb-12 lg:px-10 lg:pt-24 lg:pb-12">
             <div className="mb-10 grid gap-6 sm:grid-cols-[0.8fr_1.2fr] sm:items-end">
               <div>
@@ -294,7 +315,8 @@ function Index() {
                 </h2>
               </div>
               <p className="max-w-xl text-base leading-7 text-muted-foreground sm:justify-self-end">
-                Three selected WordPress projects, built with clear structure and dependable handoffs.
+                Three selected WordPress projects, each with a full case study covering the brief,
+                build and handoff.
               </p>
             </div>
 
@@ -375,20 +397,29 @@ function Index() {
 
                     <div className="mt-7 grid gap-6 sm:grid-cols-2">
                       <div>
-                        <h4 className="font-mono text-[0.6875rem] text-muted-foreground">THE BRIEF</h4>
+                        <h4 className="font-mono text-[0.6875rem] text-muted-foreground">
+                          THE BRIEF
+                        </h4>
                         <p className="mt-2 text-sm leading-6">{project.challenge}</p>
                       </div>
                       <div>
-                        <h4 className="font-mono text-[0.6875rem] text-muted-foreground">THE BUILD</h4>
+                        <h4 className="font-mono text-[0.6875rem] text-muted-foreground">
+                          THE BUILD
+                        </h4>
                         <p className="mt-2 text-sm leading-6">{project.solution}</p>
                       </div>
                     </div>
 
                     <div className="mt-6 border-t border-border pt-5">
-                      <h4 className="font-mono text-[0.6875rem] text-muted-foreground">TECHNICAL NOTES</h4>
+                      <h4 className="font-mono text-[0.6875rem] text-muted-foreground">
+                        TECHNICAL NOTES
+                      </h4>
                       <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
                         {project.specs.map((spec) => (
-                          <li key={spec} className="flex items-center gap-2 text-xs text-muted-foreground">
+                          <li
+                            key={spec}
+                            className="flex items-center gap-2 text-xs text-muted-foreground"
+                          >
                             <Check aria-hidden="true" className="size-3.5 text-primary" />
                             {spec}
                           </li>
@@ -397,9 +428,21 @@ function Index() {
                     </div>
 
                     <div className="mt-6 border-l-2 border-accent pl-4">
-                      <h4 className="font-mono text-[0.6875rem] text-muted-foreground">DELIVERY VALUE</h4>
-                      <p className="mt-2 text-sm leading-6 text-muted-foreground">{project.impact}</p>
+                      <h4 className="font-mono text-[0.6875rem] text-muted-foreground">
+                        DELIVERY VALUE
+                      </h4>
+                      <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                        {project.impact}
+                      </p>
                     </div>
+
+                    <Link
+                      to="/projects/$slug"
+                      params={{ slug: project.slug }}
+                      className="mt-6 inline-flex items-center gap-2 text-sm font-medium hover:text-muted-foreground"
+                    >
+                      Read the full case study <ArrowRight aria-hidden="true" className="size-4" />
+                    </Link>
                   </div>
                 </article>
               ))}
@@ -415,7 +458,11 @@ function Index() {
           </div>
         </section>
 
-        <section id="project-archive" aria-labelledby="project-archive-title" className="scroll-mt-24">
+        <section
+          id="project-archive"
+          aria-labelledby="project-archive-title"
+          className="scroll-mt-24"
+        >
           <div className="mx-auto max-w-7xl px-5 pt-14 pb-12 sm:px-8 sm:pt-16 sm:pb-14 lg:px-10 lg:pt-20 lg:pb-16">
             <div className="grid gap-6 sm:grid-cols-[0.8fr_1.2fr] sm:items-end">
               <div>
@@ -425,11 +472,16 @@ function Index() {
                 </h2>
               </div>
               <p className="max-w-xl text-base leading-7 text-muted-foreground sm:justify-self-end">
-                Additional WordPress projects across commerce, education, property and business services.
+                Additional WordPress projects across commerce, education, property and business
+                services.
               </p>
             </div>
 
-            <div className="mt-7 flex flex-wrap gap-2" role="group" aria-label="Filter project archive">
+            <div
+              className="mt-7 flex flex-wrap gap-2"
+              role="group"
+              aria-label="Filter project archive"
+            >
               {archiveFilters.map((filter) => (
                 <Button
                   key={filter}
@@ -449,27 +501,17 @@ function Index() {
 
             <div className="mt-7 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {visibleArchiveProjects.map((project) => (
-                <article key={project.name} className="overflow-hidden border border-border bg-background">
-                  {project.image ? (
-                    project.url ? (
-                      <a
-                        href={project.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`Visit ${project.name} website`}
-                        className="group block overflow-hidden"
-                      >
-                        <img
-                          src={project.image}
-                          alt={project.alt ?? project.name}
-                          width="1440"
-                          height="960"
-                          loading="lazy"
-                          decoding="async"
-                          className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-                        />
-                      </a>
-                    ) : (
+                <article
+                  key={project.slug}
+                  className="overflow-hidden border border-border bg-background"
+                >
+                  <Link
+                    to="/projects/$slug"
+                    params={{ slug: project.slug }}
+                    aria-label={`Read the ${project.name} case study`}
+                    className="group block overflow-hidden"
+                  >
+                    {project.image ? (
                       <img
                         src={project.image}
                         alt={project.alt ?? project.name}
@@ -477,20 +519,32 @@ function Index() {
                         height="960"
                         loading="lazy"
                         decoding="async"
-                        className="aspect-[16/10] w-full object-cover object-top"
+                        className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
                       />
-                    )
-                  ) : (
-                    <div className="flex aspect-[16/10] flex-col justify-end border-b border-border p-5">
-                      <p className="font-mono text-[0.6875rem] text-muted-foreground">{project.coverLabel}</p>
-                      <p className="mt-2 text-xl font-semibold">{project.name}</p>
-                    </div>
-                  )}
+                    ) : (
+                      <div className="flex aspect-[16/10] flex-col justify-end border-b border-border p-5">
+                        <p className="font-mono text-[0.6875rem] text-muted-foreground">
+                          {project.coverLabel}
+                        </p>
+                        <p className="mt-2 text-xl font-semibold">{project.name}</p>
+                      </div>
+                    )}
+                  </Link>
 
                   <div className="p-5">
-                    <p className="font-mono text-[0.625rem] text-muted-foreground">{project.sector}</p>
+                    <p className="font-mono text-[0.625rem] text-muted-foreground">
+                      {project.sector}
+                    </p>
                     <div className="mt-2 flex items-start justify-between gap-3">
-                      <h3 className="text-xl font-semibold">{project.name}</h3>
+                      <h3 className="text-xl font-semibold">
+                        <Link
+                          to="/projects/$slug"
+                          params={{ slug: project.slug }}
+                          className="hover:underline"
+                        >
+                          {project.name}
+                        </Link>
+                      </h3>
                       {project.url && project.domain ? (
                         <a
                           href={project.url}
@@ -504,31 +558,17 @@ function Index() {
                       ) : null}
                     </div>
 
-                    <details className="mt-4 border-t border-border pt-4">
-                      <summary className="cursor-pointer text-sm font-medium">Project details</summary>
-                      <div className="mt-4 space-y-4">
-                        <div>
-                          <h4 className="font-mono text-[0.625rem] text-muted-foreground">THE BRIEF</h4>
-                          <p className="mt-1 text-sm leading-6">{project.challenge}</p>
-                        </div>
-                        <div>
-                          <h4 className="font-mono text-[0.625rem] text-muted-foreground">THE BUILD</h4>
-                          <p className="mt-1 text-sm leading-6">{project.solution}</p>
-                        </div>
-                        <div>
-                          <h4 className="font-mono text-[0.625rem] text-muted-foreground">TECHNICAL NOTES</h4>
-                          <ul className="mt-2 space-y-1">
-                            {project.specs.map((spec) => (
-                              <li key={spec} className="text-xs leading-5 text-muted-foreground">{spec}</li>
-                            ))}
-                          </ul>
-                        </div>
-                        <div>
-                          <h4 className="font-mono text-[0.625rem] text-muted-foreground">DELIVERY VALUE</h4>
-                          <p className="mt-1 text-sm leading-6 text-muted-foreground">{project.impact}</p>
-                        </div>
-                      </div>
-                    </details>
+                    <p className="mt-4 border-t border-border pt-4 text-sm leading-6 text-muted-foreground">
+                      {project.challenge}
+                    </p>
+
+                    <Link
+                      to="/projects/$slug"
+                      params={{ slug: project.slug }}
+                      className="mt-4 inline-flex items-center gap-2 text-sm font-medium hover:text-muted-foreground"
+                    >
+                      View case study <ArrowRight aria-hidden="true" className="size-4" />
+                    </Link>
                   </div>
                 </article>
               ))}
@@ -541,7 +581,10 @@ function Index() {
             <div className="grid gap-8 border-b border-border pb-10 sm:grid-cols-[0.85fr_1.15fr] sm:items-end">
               <div>
                 <p className="font-mono text-xs text-muted-foreground">04 / AGENCY PARTNER</p>
-                <h2 id="partner-title" className="mt-5 max-w-xl text-4xl font-semibold leading-tight sm:text-5xl">
+                <h2
+                  id="partner-title"
+                  className="mt-5 max-w-xl text-4xl font-semibold leading-tight sm:text-5xl"
+                >
                   Extra delivery capacity. No extra noise.
                 </h2>
               </div>
@@ -585,14 +628,18 @@ function Index() {
                     <p className="mt-3 min-h-20 text-sm leading-6 text-muted-foreground">
                       {benefit.text}
                     </p>
-                    <p className="mt-5 font-mono text-[0.625rem] text-muted-foreground">{benefit.note}</p>
+                    <p className="mt-5 font-mono text-[0.625rem] text-muted-foreground">
+                      {benefit.note}
+                    </p>
                   </article>
                 );
               })}
             </div>
 
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border pt-6 text-sm text-muted-foreground">
-              <span className="font-semibold text-foreground">A seamless extension of your team.</span>
+              <span className="font-semibold text-foreground">
+                A seamless extension of your team.
+              </span>
               <span className="inline-flex items-center gap-2">
                 <Check aria-hidden="true" className="size-4 text-primary" /> Staging to production
               </span>
@@ -600,13 +647,18 @@ function Index() {
                 <Check aria-hidden="true" className="size-4 text-primary" /> Clear progress updates
               </span>
               <span className="inline-flex items-center gap-2">
-                <Check aria-hidden="true" className="size-4 text-primary" /> You own the client relationship
+                <Check aria-hidden="true" className="size-4 text-primary" /> You own the client
+                relationship
               </span>
             </div>
           </div>
         </section>
 
-        <section id="testimonials" aria-labelledby="testimonials-title" className="scroll-mt-24 bg-muted/50">
+        <section
+          id="testimonials"
+          aria-labelledby="testimonials-title"
+          className="scroll-mt-24 bg-muted/50"
+        >
           <div className="mx-auto max-w-7xl px-5 pt-16 pb-12 sm:px-8 sm:pt-20 sm:pb-16 lg:px-10 lg:pt-24 lg:pb-16">
             <div className="mb-12 flex flex-wrap items-end justify-between gap-5">
               <div>
@@ -634,12 +686,19 @@ function Index() {
           </div>
         </section>
 
-        <section id="contact" aria-labelledby="contact-title" className="scroll-mt-24 bg-primary text-primary-foreground">
+        <section
+          id="contact"
+          aria-labelledby="contact-title"
+          className="scroll-mt-24 bg-primary text-primary-foreground"
+        >
           <div className="mx-auto max-w-7xl px-5 pt-16 pb-10 sm:px-8 sm:pt-20 sm:pb-12 lg:px-10 lg:pt-24 lg:pb-14">
             <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
               <div>
                 <p className="font-mono text-xs text-primary-foreground/65">06 / DIRECT CONNECT</p>
-                <h2 id="contact-title" className="mt-5 max-w-3xl text-4xl font-semibold leading-tight sm:text-6xl">
+                <h2
+                  id="contact-title"
+                  className="mt-5 max-w-3xl text-4xl font-semibold leading-tight sm:text-6xl"
+                >
                   Have a project to build?
                 </h2>
                 <p className="mt-5 max-w-xl text-base leading-7 text-primary-foreground/75">
@@ -652,7 +711,10 @@ function Index() {
                   <span className="size-2 rounded-full bg-accent" aria-hidden="true" />
                   Available for agency overflow &amp; WordPress builds
                 </span>
-                <Button asChild className="h-12 bg-accent px-5 text-accent-foreground hover:bg-accent/90">
+                <Button
+                  asChild
+                  className="h-12 bg-accent px-5 text-accent-foreground hover:bg-accent/90"
+                >
                   <a href="mailto:hafez.risad@gmail.com">
                     hafez.risad@gmail.com <ArrowRight aria-hidden="true" />
                   </a>

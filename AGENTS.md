@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,8 +28,9 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
-Keep the portfolio as one anchored page at `/`, with page-specific metadata on its leaf route, because its requested navigation and content are single-page.
+Keep the portfolio overview as one anchored page at `/`, with page-specific metadata on its leaf route. Project case studies live on `/projects/:slug` detail routes and are reached from the featured section and the archive. All projects carry evidence-based case studies via the `caseStudy` data in `src/lib/portfolio-projects.ts`; keep unconfirmed contributions marked `[NEEDS CONFIRMATION]` rather than stated as fact.
 
 Keep featured and archived project data with the archive-filter helper in `src/lib/portfolio-projects.ts` so project selection and filtering stay testable independently of page rendering.
